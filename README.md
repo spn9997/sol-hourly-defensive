@@ -39,7 +39,9 @@ final window:
 - **No churn.** Positions are only topped up when the gap to target
   exceeds 2% of equity and clears the harness minimum notional, and every
   order carries a 100 bps slippage cap. Money sizing is done in BigInt
-  quote units; floats are used only for return/score ratios.
+  quote units; floats are used only for return/score ratios. A zero or
+  non-finite base close is treated as a neutral momentum horizon, so a
+  corrupt placeholder bar cannot poison the ranking with NaN/Infinity.
 
 ## Validation and limits
 

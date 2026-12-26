@@ -112,7 +112,13 @@ function ema(xs, span) {
 // Returns 0 when there is not enough history yet, so early bars contribute
 // a neutral term instead of throwing or fabricating a move.
 function mom(xs, h) {
-  return xs.length > h ? xs[xs.length - 1] / xs[xs.length - 1 - h] - 1 : 0;
+  if (xs.length <= h) return 0;
+  const base = xs[xs.length - 1 - h];
+  // A zero/non-finite base (corrupt or placeholder bar) must not poison
+  // the ranking with NaN/Infinity; treat that horizon as neutral.
+  return base > 0 && Number.isFinite(xs[xs.length - 1])
+    ? xs[xs.length - 1] / base - 1
+    : 0;
 }
 
 // Volatility-adjusted momentum score for one asset.
